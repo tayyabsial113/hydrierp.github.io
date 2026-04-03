@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hydri ERP — Smart Business Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#09090f;--surface:#0f1019;--card:#141620;--border:#1e2235;--border2:#252a3e;
+  --text:#e8eaf5;--muted:#52597a;--muted2:#8890b0;
+  --accent:#4f7cff;--green:#1fd97a;--red:#ff4d6a;--amber:#ffb547;--purple:#a78bfa;
+  --display:'Syne',sans-serif;--mono:'DM Mono',monospace;--body:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+
+body::before{content:'';position:fixed;inset:0;
+  background-image:radial-gradient(circle,#ffffff08 1px,transparent 1px);
+  background-size:32px 32px;pointer-events:none;z-index:0}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 40px;border-bottom:1px solid var(--border);
+  background:#09090fcc;backdrop-filter:blur(12px)}
+.nav-logo{font-family:var(--display);font-size:22px;font-weight:800;letter-spacing:-0.5px}
+.nav-logo span{color:var(--green)}
+.nav-links{display:flex;gap:28px;font-size:13px;color:var(--muted2)}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 20px;border-radius:8px;
+  font-size:13px;font-weight:600;border:none;cursor:pointer;font-family:var(--body);
+  transition:all 0.15s}
+.btn-ghost{background:transparent;color:var(--muted2);border:1px solid var(--border2)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#3a6ae8}
+.btn-green{background:var(--green);color:#052b16;font-weight:700}
+.btn-green:hover{background:#18c46e}
+.btn-lg{padding:13px 28px;font-size:15px;border-radius:10px}
+
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;
+  justify-content:center;text-align:center;padding:120px 40px 80px;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;
+  background:#1fd97a15;border:1px solid #1fd97a33;border-radius:20px;
+  padding:6px 16px;font-size:12px;font-weight:600;color:var(--green);
+  margin-bottom:28px;animation:fadeUp 0.6s ease both}
+.hero-badge::before{content:'';width:7px;height:7px;border-radius:50%;
+  background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+.hero h1{font-family:var(--display);font-size:clamp(44px,7vw,80px);font-weight:800;
+  line-height:1.05;letter-spacing:-2px;margin-bottom:24px;
+  animation:fadeUp 0.7s ease 0.1s both}
+.hero h1 span{color:var(--accent)}
+.hero p{font-size:18px;color:var(--muted2);max-width:560px;margin:0 auto 40px;
+  line-height:1.7;animation:fadeUp 0.7s ease 0.2s both}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;
+  animation:fadeUp 0.7s ease 0.3s both}
+.hero-stats{display:flex;gap:48px;justify-content:center;margin-top:64px;
+  animation:fadeUp 0.7s ease 0.4s both}
+.stat-item{text-align:center}
+.stat-num{font-family:var(--display);font-size:32px;font-weight:800;color:var(--text)}
+.stat-label{font-size:12px;color:var(--muted2);margin-top:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+.hero-glow{position:absolute;width:600px;height:600px;border-radius:50%;
+  background:var(--accent);opacity:0.06;filter:blur(80px);
+  top:50%;left:50%;transform:translate(-50%,-60%);pointer-events:none}
+
+section{position:relative;z-index:1;padding:100px 40px}
+.section-label{font-size:11px;font-weight:700;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.section-title{font-family:var(--display);font-size:clamp(32px,4vw,48px);
+  font-weight:800;letter-spacing:-1px;margin-bottom:16px}
+.section-sub{font-size:16px;color:var(--muted2);max-width:520px;line-height:1.7}
+.center{text-align:center;display:flex;flex-direction:column;align-items:center}
+
+.features-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:16px;margin-top:60px}
+.feature-card{background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:28px;transition:all 0.2s;cursor:pointer}
+.feature-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.feature-icon{width:44px;height:44px;border-radius:12px;display:flex;
+  align-items:center;justify-content:center;font-size:20px;margin-bottom:16px}
+.feature-title{font-family:var(--display);font-size:17px;font-weight:700;margin-bottom:8px}
+.feature-desc{font-size:13px;color:var(--muted2);line-height:1.6}
+.feature-tag{display:inline-block;margin-top:12px;font-size:10px;font-weight:700;
+  letter-spacing:0.06em;text-transform:uppercase;padding:3px 10px;border-radius:20px}
+
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+  margin-top:60px;max-width:960px;width:100%}
+.plan-card{background:var(--card);border:1px solid var(--border);border-radius:20px;
+  padding:32px;position:relative;transition:all 0.2s}
+.plan-card.popular{border-color:var(--accent);background:linear-gradient(135deg,#4f7cff0a,var(--card))}
+.plan-popular-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+  background:var(--accent);color:#fff;font-size:11px;font-weight:700;
+  padding:4px 16px;border-radius:20px;letter-spacing:0.04em;white-space:nowrap}
+.plan-name{font-family:var(--display);font-size:20px;font-weight:800;margin-bottom:6px}
+.plan-desc{font-size:12px;color:var(--muted2);margin-bottom:20px}
+.plan-price{margin-bottom:6px}
+.plan-price .amount{font-family:var(--display);font-size:40px;font-weight:800;color:var(--text)}
+.plan-price .period{font-size:13px;color:var(--muted2)}
+.plan-price .currency{font-size:18px;font-weight:700;vertical-align:top;margin-top:8px;display:inline-block}
+.plan-trial{font-size:11px;color:var(--green);font-weight:600;margin-bottom:24px}
+.plan-divider{border:none;border-top:1px solid var(--border);margin:20px 0}
+.plan-features{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.plan-features li{font-size:13px;color:var(--muted2);display:flex;align-items:center;gap:8px}
+.plan-features li::before{content:'✓';color:var(--green);font-weight:700;font-size:12px;flex-shrink:0}
+.plan-features li.no::before{content:'✗';color:var(--muted)}
+.plan-features li.no{opacity:0.5}
+
+.trial-banner{background:linear-gradient(135deg,#1fd97a15,#4f7cff15);
+  border:1px solid #1fd97a33;border-radius:16px;padding:32px 40px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  margin-top:60px;flex-wrap:wrap}
+.trial-text h3{font-family:var(--display);font-size:24px;font-weight:800;margin-bottom:6px}
+.trial-text p{font-size:14px;color:var(--muted2)}
+.trial-countdown{display:flex;gap:16px}
+.countdown-item{text-align:center;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:12px 16px;min-width:64px}
+.countdown-num{font-family:var(--display);font-size:28px;font-weight:800;line-height:1}
+.countdown-label{font-size:10px;color:var(--muted2);margin-top:4px;text-transform:uppercase;letter-spacing:0.06em}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:60px}
+.step{text-align:center;padding:28px 20px}
+.step-num{width:40px;height:40px;border-radius:50%;background:var(--accent);
+  color:#fff;font-family:var(--display);font-size:16px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.step-title{font-weight:700;font-size:15px;margin-bottom:8px}
+.step-desc{font-size:12px;color:var(--muted2);line-height:1.6}
+
+.demo-window{background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;overflow:hidden;margin-top:48px}
+.demo-titlebar{background:var(--card);border-bottom:1px solid var(--border);
+  padding:12px 18px;display:flex;align-items:center;gap:8px}
+.demo-dot{width:12px;height:12px;border-radius:50%}
+.demo-url{flex:1;text-align:center;font-family:var(--mono);font-size:11px;
+  color:var(--muted2);background:var(--bg);border-radius:6px;padding:4px 12px}
+.demo-tabs{display:flex;border-bottom:1px solid var(--border);overflow-x:auto}
+.demo-tab{padding:12px 20px;font-size:12px;font-weight:600;cursor:pointer;
+  color:var(--muted2);border-bottom:2px solid transparent;white-space:nowrap;
+  transition:all 0.15s}
+.demo-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.demo-content{padding:24px}
+
+.kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:20px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:14px;border-left:3px solid var(--accent)}
+.kpi-label{font-size:9px;color:var(--muted2);text-transform:uppercase;
+  letter-spacing:0.07em;margin-bottom:6px;font-family:var(--mono)}
+.kpi-val{font-family:var(--display);font-size:18px;font-weight:800}
+.kpi-sub{font-size:10px;color:var(--muted2);margin-top:3px}
+
+.mini-table{width:100%;border-collapse:collapse;font-size:12px}
+.mini-table th{padding:8px 12px;text-align:left;color:var(--muted2);font-size:10px;
+  font-weight:600;text-transform:uppercase;letter-spacing:0.07em;
+  background:var(--bg);border-bottom:1px solid var(--border)}
+.mini-table td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--text)}
+.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:9px;
+  font-weight:700;text-transform:uppercase;letter-spacing:0.05em}
+
+/* ── USERS DEMO STYLES ── */
+.users-plan-switcher{display:flex;gap:8px;margin-bottom:24px;padding:4px;
+  background:var(--bg);border-radius:12px;border:1px solid var(--border);width:fit-content}
+.plan-pill{padding:7px 18px;border-radius:9px;font-size:11px;font-weight:700;
+  cursor:pointer;transition:all 0.15s;color:var(--muted2);letter-spacing:0.04em;text-transform:uppercase}
+.plan-pill.active-starter{background:#ffffff12;color:var(--text)}
+.plan-pill.active-pro{background:var(--accent);color:#fff}
+.plan-pill.active-enterprise{background:var(--green);color:#052b16}
+.plan-pill:hover:not([class*="active"]){color:var(--text)}
+
+.users-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px}
+.users-header-left h3{font-family:var(--display);font-size:16px;font-weight:800}
+.users-header-left p{font-size:11px;color:var(--muted2);margin-top:2px}
+.user-limit-bar{display:flex;align-items:center;gap:10px;margin-bottom:20px;
+  background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 16px}
+.user-limit-track{flex:1;height:6px;background:var(--border2);border-radius:4px;overflow:hidden}
+.user-limit-fill{height:100%;border-radius:4px;transition:width 0.4s ease,background 0.4s ease}
+.user-limit-text{font-size:11px;font-family:var(--mono);font-weight:600;white-space:nowrap}
+
+.user-card{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:14px 16px;display:flex;align-items:center;gap:14px;
+  transition:all 0.15s;margin-bottom:8px;position:relative;overflow:hidden}
+.user-card:hover{border-color:var(--border2)}
+.user-card.locked{opacity:0.4;pointer-events:none}
+.user-card.locked::after{content:'🔒 Plan Upgrade Karo';position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;
+  color:var(--muted2);background:#09090fcc;letter-spacing:0.04em}
+.user-avatar{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;
+  justify-content:center;font-size:16px;flex-shrink:0;font-weight:700;
+  font-family:var(--display)}
+.user-info{flex:1}
+.user-name{font-size:13px;font-weight:600}
+.user-email{font-size:11px;color:var(--muted2);margin-top:1px;font-family:var(--mono)}
+.user-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.role-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;
+  border-radius:20px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em}
+.last-active{font-size:10px;color:var(--muted2)}
+.user-actions{display:flex;gap:6px;align-items:center}
+.icon-btn{background:var(--surface);border:1px solid var(--border);border-radius:6px;
+  padding:5px 9px;font-size:11px;cursor:pointer;color:var(--muted2);
+  transition:all 0.15s;font-family:var(--body)}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+.icon-btn.danger:hover{border-color:var(--red);color:var(--red)}
+
+.permissions-panel{background:var(--bg);border:1px solid var(--border);
+  border-radius:12px;padding:16px;margin-top:16px}
+.permissions-title{font-size:11px;font-weight:700;text-transform:uppercase;
+  letter-spacing:0.07em;color:var(--muted2);margin-bottom:12px}
+.perm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.perm-item{background:var(--card);border:1px solid var(--border);border-radius:8px;
+  padding:10px;display:flex;align-items:center;justify-content:space-between}
+.perm-name{font-size:11px;font-weight:600}
+.perm-toggle{width:28px;height:16px;border-radius:8px;position:relative;cursor:pointer;transition:all 0.2s}
+.perm-toggle.on{background:var(--green)}
+.perm-toggle.off{background:var(--border2)}
+.perm-toggle::after{content:'';position:absolute;top:2px;width:12px;height:12px;
+  border-radius:50%;background:#fff;transition:left 0.2s}
+.perm-toggle.on::after{left:14px}
+.perm-toggle.off::after{left:2px}
+
+.add-user-btn{display:flex;align-items:center;gap:8px;padding:12px 16px;
+  background:transparent;border:1.5px dashed var(--border2);border-radius:12px;
+  color:var(--muted2);font-size:12px;font-weight:600;cursor:pointer;
+  transition:all 0.15s;width:100%;margin-bottom:8px;font-family:var(--body)}
+.add-user-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.add-user-btn:disabled{opacity:0.4;cursor:not-allowed}
+
+.upgrade-cta{background:linear-gradient(135deg,#4f7cff12,#a78bfa12);
+  border:1px solid #4f7cff30;border-radius:12px;padding:14px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.upgrade-cta p{font-size:12px;color:var(--muted2)}
+.upgrade-cta strong{color:var(--text)}
+
+/* ACCESS CONTROL */
+.access-section{background:var(--card);border:1px solid var(--border);
+  border-radius:20px;padding:40px;margin-top:60px}
+.access-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.access-card{background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:20px}
+.access-card h4{font-weight:700;font-size:14px;margin-bottom:8px}
+.access-card p{font-size:12px;color:var(--muted2);line-height:1.6}
+.access-modules{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.access-row{display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;padding:5px 0;border-bottom:1px solid var(--border)}
+.access-row:last-child{border:none}
+.access-yes{color:var(--green);font-weight:600}
+.access-no{color:var(--muted);opacity:0.5}
+
+footer{border-top:1px solid var(--border);padding:40px;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:16px;position:relative;z-index:1}
+.footer-logo{font-family:var(--display);font-size:18px;font-weight:800}
+.footer-logo span{color:var(--green)}
+.footer-links{display:flex;gap:24px;font-size:13px;color:var(--muted2)}
+.footer-copy{font-size:12px;color:var(--muted)}
+
+.modal-overlay{display:none;position:fixed;inset:0;background:#000000bb;
+  z-index:200;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:var(--card);border:1px solid var(--border2);border-radius:20px;
+  width:100%;max-width:480px;overflow:hidden;animation:fadeUp 0.25s ease}
+.modal-header{padding:20px 24px;border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center}
+.modal-title{font-family:var(--display);font-size:18px;font-weight:800}
+.modal-close{background:none;border:none;color:var(--muted2);font-size:22px;
+  cursor:pointer;line-height:1}
+.modal-body{padding:24px}
+.form-field{margin-bottom:16px}
+.form-label{display:block;font-size:11px;font-weight:600;color:var(--muted2);
+  margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em}
+.form-input{width:100%;background:var(--surface);border:1px solid var(--border2);
+  color:var(--text);border-radius:8px;padding:10px 14px;font-family:var(--body);
+  font-size:13px;outline:none;transition:border-color 0.15s}
+.form-input:focus{border-color:var(--accent)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.selected-plan-box{background:var(--surface);border:1px solid var(--accent);
+  border-radius:10px;padding:14px;margin-bottom:20px;display:flex;
+  justify-content:space-between;align-items:center}
+.trial-note{background:#1fd97a10;border:1px solid #1fd97a30;border-radius:8px;
+  padding:10px 14px;font-size:12px;color:var(--green);margin-bottom:20px}
+
+@media(max-width:768px){
+  nav{padding:12px 20px}
+  .nav-links{display:none}
+  section{padding:60px 20px}
+  .pricing-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .kpi-row{grid-template-columns:repeat(2,1fr)}
+  .access-grid{grid-template-columns:1fr}
+  .hero-stats{gap:24px}
+  .trial-banner{flex-direction:column;text-align:center}
+  .perm-grid{grid-template-columns:1fr 1fr}
+  .users-plan-switcher{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Hydri<span>ERP</span></div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#demo">Live Demo</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#how">How It Works</a>
+  </div>
+  <div class="nav-cta">
+    <button class="btn btn-ghost" onclick="openModal('login')">Sign In</button>
+    <button class="btn btn-green" onclick="openModal('trial')">Start Free Trial</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div>
+    <div class="hero-badge">Pakistan ka #1 Packaging ERP System</div>
+    <h1>Apna Business<br/><span>Smart</span> Chalao</h1>
+    <p>Complete accounting, invoicing, inventory aur reporting — ek jagah. Hydri Packages jaisi businesses ke liye specially designed.</p>
+    <div class="hero-btns">
+      <button class="btn btn-green btn-lg" onclick="openModal('trial')">7 Din Free Trial Shuru Karo</button>
+      <button class="btn btn-ghost btn-lg" onclick="showSection('demo')">Live Demo Dekho</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">Modules</div></div>
+      <div class="stat-item"><div class="stat-num">PKR 0</div><div class="stat-label">Trial Cost</div></div>
+      <div class="stat-item"><div class="stat-num">7 Din</div><div class="stat-label">Free Access</div></div>
+      <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Pakistani Business</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="center">
+    <div class="section-label">Kya Milega</div>
+    <div class="section-title">Poora Business Control</div>
+    <div class="section-sub">Har module specifically packaging business ke liye banaya gaya hai</div>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#4f7cff15">📒</div>
+      <div class="feature-title">General Ledger</div>
+      <div class="feature-desc">Double entry bookkeeping, journal entries, trial balance, aur financial reports. Sab automatically calculate hota hai.</div>
+      <div class="feature-tag" style="background:#4f7cff15;color:#4f7cff">Accounting Core</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#a78bfa15">📤</div>
+      <div class="feature-title">Accounts Payable</div>
+      <div class="feature-desc">Vendor management, Purchase Orders, Vendor Invoices aur payments. PO-000001 se shuru — sab auto-generate.</div>
+      <div class="feature-tag" style="background:#a78bfa15;color:#a78bfa">Vendor Management</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#1fd97a15">📥</div>
+      <div class="feature-title">Accounts Receivable</div>
+      <div class="feature-desc">Sales Orders, Customer Invoices, receipts aur AR Aging report. Customer ka paisa track karo easily.</div>
+      <div class="feature-tag" style="background:#1fd97a15;color:#1fd97a">Customer Billing</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#ffb54715">🧾</div>
+      <div class="feature-title">PDF Invoice Generator</div>
+      <div class="feature-desc">Professional Hydri Packages branded invoices aur POs — ek click mein PDF download karo, customer ko bhejo.</div>
+      <div class="feature-tag" style="background:#ffb54715;color:#ffb547">Branded PDFs</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#ff4d6a15">📊</div>
+      <div class="feature-title">AR Aging Analysis</div>
+      <div class="feature-desc">Overdue invoices track karo — Current, 1-30, 31-60, 61-90, 90+ days. Kaun paisa nahi de raha foran pata chale.</div>
+      <div class="feature-tag" style="background:#ff4d6a15;color:#ff4d6a">Collections</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#1fd97a15">⚖️</div>
+      <div class="feature-title">Trial Balance</div>
+      <div class="feature-desc">Month-end close karo, trial balance check karo, P&L aur Balance Sheet automatically generate hogi.</div>
+      <div class="feature-tag" style="background:#1fd97a15;color:#1fd97a">Financial Reports</div>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="center">
+    <div class="section-label">Live Preview</div>
+    <div class="section-title">System Demo</div>
+    <div class="section-sub">Click karke har module explore karo — yeh actual system ka preview hai</div>
+  </div>
+  <div class="demo-window">
+    <div class="demo-titlebar">
+      <div class="demo-dot" style="background:#ff5f57"></div>
+      <div class="demo-dot" style="background:#ffbd2e"></div>
+      <div class="demo-dot" style="background:#28c840"></div>
+      <div class="demo-url" id="demoUrlBar">hydri-erp.app/dashboard</div>
+    </div>
+    <div class="demo-tabs">
+      <div class="demo-tab active" onclick="showDemo('dashboard',this)">Dashboard</div>
+      <div class="demo-tab" onclick="showDemo('gl',this)">General Ledger</div>
+      <div class="demo-tab" onclick="showDemo('ap',this)">Payables</div>
+      <div class="demo-tab" onclick="showDemo('ar',this)">Receivables</div>
+      <div class="demo-tab" onclick="showDemo('aging',this)">AR Aging</div>
+      <div class="demo-tab" onclick="showDemo('pdf',this)">PDF Invoice</div>
+      <div class="demo-tab" onclick="showDemo('users',this)">👥 Users &amp; Roles</div>
+    </div>
+    <div class="demo-content" id="demoContent"></div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="center">
+    <div class="section-label">Subscription Plans</div>
+    <div class="section-title">Apne Business Ka Plan Chunno</div>
+    <div class="section-sub">Sab plans mein <strong style="color:var(--green)">poore ERP features</strong> shamil hain — farq sirf users, limits aur support ka hai</div>
+  </div>
+
+  <!-- All-features included notice -->
+  <div style="background:linear-gradient(135deg,#1fd97a10,#4f7cff10);border:1px solid #1fd97a30;border-radius:14px;padding:18px 24px;max-width:960px;margin:32px auto 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+    <div style="font-size:22px">✅</div>
+    <div>
+      <div style="font-weight:700;font-size:14px;margin-bottom:3px">Sab Features Har Plan Mein Include Hain</div>
+      <div style="font-size:12px;color:var(--muted2)">General Ledger · AP · AR · PDF Invoices · AR Aging · P&amp;L · Balance Sheet · Purchase Orders · Sales Orders — <strong style="color:var(--text)">koi module locked nahi</strong></div>
+    </div>
+  </div>
+
+  <div class="pricing-grid" style="margin:28px auto 0">
+
+    <!-- Starter -->
+    <div class="plan-card">
+      <div class="plan-name">Starter</div>
+      <div class="plan-desc">Ek banda, poora ERP</div>
+      <div class="plan-price">
+        <span class="currency">PKR</span>
+        <span class="amount">4,999</span>
+        <span class="period">/month</span>
+      </div>
+      <div class="plan-trial">7 din FREE trial included</div>
+      <hr class="plan-divider"/>
+      <!-- User highlight -->
+      <div style="background:#ffb54712;border:1px solid #ffb54730;border-radius:10px;padding:12px 14px;margin-bottom:14px;display:flex;align-items:center;gap:10px">
+        <span style="font-size:20px">👤</span>
+        <div>
+          <div style="font-weight:700;font-size:13px;color:var(--amber)">1 User</div>
+          <div style="font-size:11px;color:var(--muted2)">Admin role only</div>
+        </div>
+      </div>
+      <ul class="plan-features">
+        <li>Tamam ERP Modules (Full Access)</li>
+        <li>500 transactions/month</li>
+        <li>1 GB data storage</li>
+        <li>PDF export only</li>
+        <li>Email support (48hr)</li>
+        <li>Weekly automated backup</li>
+        <li>30-day audit logs</li>
+        <li>Self-service documentation</li>
+        <li class="no">Multiple users / roles</li>
+        <li class="no">Custom branding</li>
+        <li class="no">Multi-branch</li>
+        <li class="no">WhatsApp support</li>
+      </ul>
+      <button class="btn btn-ghost" style="width:100%;justify-content:center" onclick="selectPlan('Starter','4,999')">Start Free Trial</button>
+    </div>
+
+    <!-- Professional -->
+    <div class="plan-card popular">
+      <div class="plan-popular-badge">Most Popular</div>
+      <div class="plan-name" style="color:var(--accent)">Professional</div>
+      <div class="plan-desc">Poori team ke saath kaam karo</div>
+      <div class="plan-price">
+        <span class="currency" style="color:var(--accent)">PKR</span>
+        <span class="amount" style="color:var(--accent)">9,999</span>
+        <span class="period">/month</span>
+      </div>
+      <div class="plan-trial">7 din FREE trial included</div>
+      <hr class="plan-divider"/>
+      <!-- User highlight -->
+      <div style="background:#4f7cff12;border:1px solid #4f7cff30;border-radius:10px;padding:12px 14px;margin-bottom:14px;display:flex;align-items:center;gap:10px">
+        <span style="font-size:20px">👥</span>
+        <div>
+          <div style="font-weight:700;font-size:13px;color:var(--accent)">5 Users</div>
+          <div style="font-size:11px;color:var(--muted2)">Admin · Accountant · Manager · Viewer</div>
+        </div>
+      </div>
+      <ul class="plan-features">
+        <li>Tamam ERP Modules (Full Access)</li>
+        <li>5,000 transactions/month</li>
+        <li>10 GB data storage</li>
+        <li>PDF + Excel export</li>
+        <li>Email + WhatsApp support (12hr)</li>
+        <li>Daily automated backup</li>
+        <li>90-day audit logs</li>
+        <li>Role-based access control</li>
+        <li>1 onboarding training session</li>
+        <li>Bank reconciliation</li>
+        <li class="no">Custom branding</li>
+        <li class="no">Multi-branch support</li>
+      </ul>
+      <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="selectPlan('Professional','9,999')">Start Free Trial</button>
+    </div>
+
+    <!-- Enterprise -->
+    <div class="plan-card">
+      <div class="plan-name">Enterprise</div>
+      <div class="plan-desc">Bari operations ke liye</div>
+      <div class="plan-price">
+        <span class="currency">PKR</span>
+        <span class="amount">19,999</span>
+        <span class="period">/month</span>
+      </div>
+      <div class="plan-trial">7 din FREE trial included</div>
+      <hr class="plan-divider"/>
+      <!-- User highlight -->
+      <div style="background:#1fd97a12;border:1px solid #1fd97a30;border-radius:10px;padding:12px 14px;margin-bottom:14px;display:flex;align-items:center;gap:10px">
+        <span style="font-size:20px">♾️</span>
+        <div>
+          <div style="font-weight:700;font-size:13px;color:var(--green)">Unlimited Users</div>
+          <div style="font-size:11px;color:var(--muted2)">Custom roles + full permissions control</div>
+        </div>
+      </div>
+      <ul class="plan-features">
+        <li>Tamam ERP Modules (Full Access)</li>
+        <li>Unlimited transactions</li>
+        <li>Unlimited storage</li>
+        <li>PDF + Excel + CSV + API export</li>
+        <li>Dedicated support manager</li>
+        <li>Real-time backup</li>
+        <li>1-year audit logs</li>
+        <li>Custom company branding</li>
+        <li>Multi-branch support</li>
+        <li>Monthly training sessions</li>
+        <li>API access for integrations</li>
+        <li>Dedicated setup + onboarding</li>
+      </ul>
+      <button class="btn btn-ghost" style="width:100%;justify-content:center" onclick="selectPlan('Enterprise','19,999')">Start Free Trial</button>
+    </div>
+  </div>
+
+  <!-- Comparison table -->
+  <div style="max-width:960px;margin:48px auto 0;background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden">
+    <div style="padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px">
+      <div style="font-family:var(--display);font-size:16px;font-weight:800">Plans ka Farq — Ek Nazar Mein</div>
+    </div>
+    <div style="overflow-x:auto">
+    <table style="width:100%;border-collapse:collapse;font-size:12px">
+      <thead>
+        <tr style="background:var(--bg)">
+          <th style="padding:12px 20px;text-align:left;color:var(--muted2);font-weight:600;width:34%">Feature</th>
+          <th style="padding:12px 16px;text-align:center;color:var(--amber);font-weight:700">Starter</th>
+          <th style="padding:12px 16px;text-align:center;color:var(--accent);font-weight:700;background:#4f7cff08">Professional</th>
+          <th style="padding:12px 16px;text-align:center;color:var(--green);font-weight:700">Enterprise</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-top:1px solid var(--border);background:#1fd97a06">
+          <td style="padding:10px 20px;font-weight:600;color:var(--green)">✅ ERP Modules</td>
+          <td style="padding:10px 16px;text-align:center;color:var(--green)">Sab Included</td>
+          <td style="padding:10px 16px;text-align:center;color:var(--green);background:#4f7cff08">Sab Included</td>
+          <td style="padding:10px 16px;text-align:center;color:var(--green)">Sab Included</td>
+        </tr>
+        <tr style="border-top:1px solid var(--border)">
+          <td style="padding:10px 20px;color:var(--muted2)">👤 Users</td>
+          <td style="padding:10px 16px;text-align:center;font-weight:700;color:var(--amber)">1</td>
+          <td style="padding:10px 16px;text-align:center;font-weight:700;color:var(--accent);background:#4f7cff08">5</td>
+          <td style="padding:10px 16px;text-align:center;font-weight:700;color:var(--green)">Unlimited</td>
+        </tr>
+        <tr style="border-top:1px solid var(--border);background:#ffffff04">
+          <td style="padding:10px 20px;color:var(--muted2)">📊 Transactions/Month</td>
+          <td style="padding:10px 16px;text-align:center">500</td>
+          <td style="padding:10px 16px;text-align:center;background:#4f7cff08">5,000</td>
+          <td style="padding:10px 16px;text-align:center;color:var(--green)">Unlimited</td>
+        </tr>
+        <tr style="border-top:1px solid var(--border)">
+          <td style="padding:10px 20px;color:var(--muted2)">💾 Storage</td>
+          <td style="padding:10px 16px;text-align:center">1 GB</td>
+          <td style="padding:10px 16px;text-align:center;background:#4f7cff08">10 GB</td>
+          <td style="padding:10px 16px;text-align:center;color:var(--green)">Unlimited</td>
+        </tr>
+        <tr style="border-top:1px solid var(--border);background:#ffffff04">
+          <td style="padding:10px 20px;color:var(--muted2)">📤 Export Formats</td>
+          <td style="padding:10px 16px;text-align:center">PDF</td>
+          <td style="padding:10px 16px;text-align:center;background:#4f7cff08">PDF + Excel</td>
+          <td style="padding:10px 16px;text-align:center">PDF + Excel + CSV + API</td>
+        </tr>
+        <tr style="border-top:1px solid var(--border)">
+          <td style="padding:10px 20px;color:var(--muted2)">🎭 Role-based Access</td>
+          <td style="padding:10px 16px;text-align:center;color:var(--muted)">Admin only</td>
+          <td style="padding:10px 16px;text-align:center;color:var(--green);background:#4f7cff08">✓ 4 roles</td>
+          <td style="padding:10px 16px;text-align:center;color:var(--green)">✓ Custom roles</td>
+        </tr>
+        <tr style="border-top:1px solid var(--border);background:#ffffff04">
+          <td style="padding:10px 20px;color:var(--muted2)">🏢 Multi-branch</td>
+          <td style="padding:10px 16px;text-align:center;color:var(--muted)">✗</td>
+          <td style="padding:10px 16px;text-align:center;color:var(--muted);background:#4f7cff08">✗</td>
+          <td style="padding:10px 16px;text-align:center;color:var(--green)">✓</td>
+        </tr>
+        <tr style="border-top:1px solid var(--border)">
+          <td style="padding:10px 20px;color:var(--muted2)">🎨 Custom Branding</td>
+          <td style="padding:10px 16px;text-align:center;color:var(--muted)">✗</td>
+          <td style="padding:10px 16px;text-align:center;color:var(--muted);background:#4f7cff08">✗</td>
+          <td style="padding:10px 16px;text-align:center;color:var(--green)">✓ Logo + Colors</td>
+        </tr>
+        <tr style="border-top:1px solid var(--border);background:#ffffff04">
+          <td style="padding:10px 20px;color:var(--muted2)">💬 Support</td>
+          <td style="padding:10px 16px;text-align:center">Email (48hr)</td>
+          <td style="padding:10px 16px;text-align:center;background:#4f7cff08">Email + WhatsApp</td>
+          <td style="padding:10px 16px;text-align:center;color:var(--green)">Dedicated Manager</td>
+        </tr>
+        <tr style="border-top:1px solid var(--border)">
+          <td style="padding:10px 20px;color:var(--muted2)">💿 Backup</td>
+          <td style="padding:10px 16px;text-align:center">Weekly</td>
+          <td style="padding:10px 16px;text-align:center;background:#4f7cff08">Daily</td>
+          <td style="padding:10px 16px;text-align:center;color:var(--green)">Real-time</td>
+        </tr>
+        <tr style="border-top:1px solid var(--border);background:#ffffff04">
+          <td style="padding:10px 20px;color:var(--muted2)">📋 Audit Logs</td>
+          <td style="padding:10px 16px;text-align:center">30 days</td>
+          <td style="padding:10px 16px;text-align:center;background:#4f7cff08">90 days</td>
+          <td style="padding:10px 16px;text-align:center;color:var(--green)">1 year</td>
+        </tr>
+        <tr style="border-top:1px solid var(--border)">
+          <td style="padding:10px 20px;color:var(--muted2)">🔌 API Access</td>
+          <td style="padding:10px 16px;text-align:center;color:var(--muted)">✗</td>
+          <td style="padding:10px 16px;text-align:center;color:var(--muted);background:#4f7cff08">✗</td>
+          <td style="padding:10px 16px;text-align:center;color:var(--green)">✓ Full REST API</td>
+        </tr>
+        <tr style="border-top:1px solid var(--border);background:#ffffff04">
+          <td style="padding:10px 20px;color:var(--muted2)">🎓 Training</td>
+          <td style="padding:10px 16px;text-align:center">Docs only</td>
+          <td style="padding:10px 16px;text-align:center;background:#4f7cff08">1 online session</td>
+          <td style="padding:10px 16px;text-align:center;color:var(--green)">Monthly sessions</td>
+        </tr>
+        <tr style="border-top:1px solid var(--border)">
+          <td style="padding:10px 20px"></td>
+          <td style="padding:10px 16px;text-align:center"><button class="btn btn-ghost" style="font-size:11px;padding:7px 16px" onclick="selectPlan('Starter','4,999')">PKR 4,999/mo</button></td>
+          <td style="padding:10px 16px;text-align:center;background:#4f7cff08"><button class="btn btn-primary" style="font-size:11px;padding:7px 16px" onclick="selectPlan('Professional','9,999')">PKR 9,999/mo</button></td>
+          <td style="padding:10px 16px;text-align:center"><button class="btn btn-green" style="font-size:11px;padding:7px 16px" onclick="selectPlan('Enterprise','19,999')">PKR 19,999/mo</button></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="trial-banner">
+    <div class="trial-text">
+      <h3>7 Din FREE — Abhi Shuru Karo</h3>
+      <p>Credit card nahi chahiye. Koi hidden charges nahi. Sirf apna ERP use karo.</p>
+    </div>
+    <div class="trial-countdown">
+      <div class="countdown-item"><div class="countdown-num" id="cd-days">7</div><div class="countdown-label">Days</div></div>
+      <div class="countdown-item"><div class="countdown-num" id="cd-hours">00</div><div class="countdown-label">Hours</div></div>
+      <div class="countdown-item"><div class="countdown-num" id="cd-mins">00</div><div class="countdown-label">Mins</div></div>
+      <div class="countdown-item"><div class="countdown-num" id="cd-secs">00</div><div class="countdown-label">Secs</div></div>
+    </div>
+    <button class="btn btn-green btn-lg" onclick="openModal('trial')">Free Trial Start Karo</button>
+  </div>
+</section>
+
+<section id="how">
+  <div class="center">
+    <div class="section-label">Process</div>
+    <div class="section-title">4 Simple Steps</div>
+    <div class="section-sub">Signup se leke use karne tak — bilkul simple</div>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-title">Sign Up Karo</div>
+      <div class="step-desc">Apna naam, email aur company name dalo. 2 minute mein account ready.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-title">Plan Chunno</div>
+      <div class="step-desc">Starter, Professional ya Enterprise — 7 din free trial sab mein.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-title">Setup Karo</div>
+      <div class="step-desc">Vendors, customers, accounts add karo. seed_data se demo data bhi available.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-title">Use Karo</div>
+      <div class="step-desc">Invoices banao, payments record karo, reports dekho — sab real-time.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Hydri<span>ERP</span></div>
+  <div class="footer-links">
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#demo">Demo</a>
+    <a href="tel:03364081690">0336-4081690</a>
+  </div>
+  <div class="footer-copy">© 2026 Hydri Packages. All rights reserved.</div>
+</footer>
+
+<!-- TRIAL MODAL -->
+<div class="modal-overlay" id="trialModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">7 Din Free Trial</div>
+      <button class="modal-close" onclick="closeModal('trialModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="selected-plan-box">
+        <div>
+          <div style="font-size:11px;color:var(--muted2);margin-bottom:3px">Selected Plan</div>
+          <div style="font-weight:700;font-size:15px" id="selectedPlanName">Professional</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:11px;color:var(--muted2)">After trial</div>
+          <div style="font-family:var(--mono);font-weight:700;color:var(--accent)">PKR <span id="selectedPlanPrice">9,999</span>/mo</div>
+        </div>
+      </div>
+      <div class="trial-note">7 din FREE — koi credit card nahi chahiye. Trial khatam hone pe plan upgrade karo.</div>
+      <div class="form-row">
+        <div class="form-field"><label class="form-label">First Name</label><input class="form-input" placeholder="Ahmad"/></div>
+        <div class="form-field"><label class="form-label">Last Name</label><input class="form-input" placeholder="Khan"/></div>
+      </div>
+      <div class="form-field"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="ahmad@company.com"/></div>
+      <div class="form-field"><label class="form-label">Phone</label><input class="form-input" placeholder="0334-0786078"/></div>
+      <div class="form-field"><label class="form-label">Company Name</label><input class="form-input" placeholder="Hydri Packages"/></div>
+      <button class="btn btn-green" style="width:100%;justify-content:center;padding:13px" onclick="startTrial()">Free Trial Shuru Karo — 7 Din</button>
+      <div style="text-align:center;font-size:11px;color:var(--muted);margin-top:10px">Koi payment nahi chahiye. Cancel anytime.</div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Sign In</div>
+      <button class="modal-close" onclick="closeModal('loginModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-field"><label class="form-label">Email / Username</label><input class="form-input" placeholder="admin" value="admin"/></div>
+      <div class="form-field"><label class="form-label">Password</label><input class="form-input" type="password" placeholder="••••••••" value="admin123"/></div>
+      <div style="background:#4f7cff12;border:1px solid #4f7cff30;border-radius:8px;padding:10px 14px;font-size:12px;color:#4f7cff;margin-bottom:16px">
+        Demo login: <strong>admin / admin123</strong>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:12px" onclick="loginDemo()">Sign In to ERP</button>
+      <div style="text-align:center;margin-top:12px;font-size:13px;color:var(--muted2)">
+        Account nahi? <a href="#" style="color:var(--accent)" onclick="openModal('trial');closeModal('loginModal')">Free Trial Shuru Karo</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal">
+    <div class="modal-body" style="text-align:center;padding:40px">
+      <div style="width:64px;height:64px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 20px">✓</div>
+      <div style="font-family:var(--display);font-size:22px;font-weight:800;margin-bottom:8px">Trial Shuru Ho Gaya!</div>
+      <div style="font-size:14px;color:var(--muted2);margin-bottom:8px">Aapka 7-din ka free trial active hai</div>
+      <div style="font-family:var(--mono);font-size:13px;color:var(--green);background:#1fd97a12;border:1px solid #1fd97a30;border-radius:8px;padding:10px;margin:16px 0">
+        Trial expires: <strong id="trialExpiry"></strong>
+      </div>
+      <div style="font-size:13px;color:var(--muted2);margin-bottom:24px">Login credentials aapke email pe bhej diye gaye hain</div>
+      <button class="btn btn-primary btn-lg" style="width:100%;justify-content:center" onclick="goToERP()">ERP Dashboard Kholo</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Plan data ─────────────────────────────────────────────────
+const PLANS = {
+  starter: {
+    label: 'Starter',
+    maxUsers: 1,
+    color: '#ffb547',
+    fillColor: '#ffb547',
+    roles: ['Admin'],
+    limits: { transactions: '500/month', storage: '1 GB', export: 'PDF only', support: 'Email (48hr)', backup: 'Weekly', audit: '30 days' }
+  },
+  pro: {
+    label: 'Professional',
+    maxUsers: 5,
+    color: '#4f7cff',
+    fillColor: '#4f7cff',
+    roles: ['Admin', 'Accountant', 'Manager', 'Viewer'],
+    limits: { transactions: '5,000/month', storage: '10 GB', export: 'PDF + Excel', support: 'Email + WhatsApp', backup: 'Daily', audit: '90 days' }
+  },
+  enterprise: {
+    label: 'Enterprise',
+    maxUsers: 999,
+    color: '#1fd97a',
+    fillColor: '#1fd97a',
+    roles: ['Admin', 'Accountant', 'AP Manager', 'AR Manager', 'Manager', 'Viewer', 'Auditor'],
+    limits: { transactions: 'Unlimited', storage: 'Unlimited', export: 'PDF + Excel + CSV + API', support: 'Dedicated Manager', backup: 'Real-time', audit: '1 year' }
+  }
+};
+
+const SEED_USERS = [
+  { id:1, name:'Ahmad Raza',      email:'admin@hydripackages.com',    role:'Admin',      avatar:'AR', bg:'#4f7cff22', ac:'#4f7cff', lastActive:'Just now',    status:'online' },
+  { id:2, name:'Sara Khan',       email:'sara@hydripackages.com',     role:'Accountant', avatar:'SK', bg:'#1fd97a22', ac:'#1fd97a', lastActive:'2 hours ago', status:'away'   },
+  { id:3, name:'Usman Tariq',     email:'usman@hydripackages.com',    role:'AP Manager', avatar:'UT', bg:'#a78bfa22', ac:'#a78bfa', lastActive:'Yesterday',   status:'offline'},
+  { id:4, name:'Ayesha Siddiqui', email:'ayesha@hydripackages.com',   role:'AR Manager', avatar:'AS', bg:'#ffb54722', ac:'#ffb547', lastActive:'3 days ago',  status:'offline'},
+  { id:5, name:'Bilal Ahmed',     email:'bilal@hydripackages.com',    role:'Viewer',     avatar:'BA', bg:'#ff4d6a22', ac:'#ff4d6a', lastActive:'1 week ago',  status:'offline'},
+  { id:6, name:'Zainab Malik',    email:'zainab@hydripackages.com',   role:'Manager',    avatar:'ZM', bg:'#1fd97a22', ac:'#1fd97a', lastActive:'Today',       status:'online' },
+  { id:7, name:'Hamza Sheikh',    email:'hamza@hydripackages.com',    role:'Auditor',    avatar:'HS', bg:'#4f7cff22', ac:'#4f7cff', lastActive:'2 days ago',  status:'away'   },
+  { id:8, name:'Fatima Noor',     email:'fatima@hydripackages.com',   role:'Accountant', avatar:'FN', bg:'#a78bfa22', ac:'#a78bfa', lastActive:'Today',       status:'online' },
+];
+
+const ROLE_COLORS = {
+  'Admin':      { bg:'#ff4d6a20', color:'#ff4d6a' },
+  'Accountant': { bg:'#4f7cff20', color:'#4f7cff' },
+  'AP Manager': { bg:'#a78bfa20', color:'#a78bfa' },
+  'AR Manager': { bg:'#1fd97a20', color:'#1fd97a' },
+  'Manager':    { bg:'#ffb54720', color:'#ffb547' },
+  'Viewer':     { bg:'#52597a30', color:'#8890b0' },
+  'Auditor':    { bg:'#14b8a620', color:'#2dd4bf' },
+};
+
+const STATUS_DOT = {
+  'online': '#1fd97a',
+  'away':   '#ffb547',
+  'offline':'#52597a'
+};
+
+const MODULE_PERMS = {
+  'Admin':      { GL:true,  AP:true,  AR:true,  PDF:true,  Reports:true,  Users:true  },
+  'Accountant': { GL:true,  AP:true,  AR:true,  PDF:true,  Reports:true,  Users:false },
+  'AP Manager': { GL:false, AP:true,  AR:false, PDF:true,  Reports:false, Users:false },
+  'AR Manager': { GL:false, AP:false, AR:true,  PDF:true,  Reports:false, Users:false },
+  'Manager':    { GL:true,  AP:true,  AR:true,  PDF:false, Reports:true,  Users:false },
+  'Viewer':     { GL:true,  AP:false, AR:false, PDF:false, Reports:true,  Users:false },
+  'Auditor':    { GL:true,  AP:true,  AR:true,  PDF:false, Reports:true,  Users:false },
+};
+
+let currentUserPlan = 'pro';
+let selectedUserId   = null;
+
+function renderUsersDemo() {
+  const plan     = PLANS[currentUserPlan];
+  const users    = SEED_USERS.slice(0, plan.maxUsers === 999 ? SEED_USERS.length : plan.maxUsers);
+  const isUnlim  = plan.maxUsers === 999;
+  const used     = users.length;
+  const capacity = isUnlim ? used : plan.maxUsers;
+  const fillPct  = isUnlim ? 80 : Math.round((used / capacity) * 100);
+  const canAdd   = isUnlim || used < plan.maxUsers;
+
+  // Pill switcher
+  const switcher = `
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px">
+      <div>
+        <div style="font-family:var(--display);font-size:15px;font-weight:800;margin-bottom:2px">Users &amp; Role Management</div>
+        <div style="font-size:11px;color:var(--muted2)">Plan chunke dekho — users aur roles kaise change hote hain</div>
+      </div>
+      <div class="users-plan-switcher">
+        <div class="plan-pill ${currentUserPlan==='starter'?'active-starter':''}" onclick="switchUserPlan('starter')">Starter</div>
+        <div class="plan-pill ${currentUserPlan==='pro'?'active-pro':''}" onclick="switchUserPlan('pro')">Professional</div>
+        <div class="plan-pill ${currentUserPlan==='enterprise'?'active-enterprise':''}" onclick="switchUserPlan('enterprise')">Enterprise</div>
+      </div>
+    </div>`;
+
+  // Stats row
+  const stats = `
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px">
+      <div class="kpi" style="border-color:${plan.fillColor}">
+        <div class="kpi-label">Users</div>
+        <div class="kpi-val" style="color:${plan.fillColor}">${used}</div>
+        <div class="kpi-sub">${isUnlim?'Unlimited':'of '+capacity+' seats'}</div>
+      </div>
+      <div class="kpi" style="border-color:#1fd97a">
+        <div class="kpi-label">Online</div>
+        <div class="kpi-val" style="color:#1fd97a">${users.filter(u=>u.status==='online').length}</div>
+        <div class="kpi-sub">Active now</div>
+      </div>
+      <div class="kpi" style="border-color:#a78bfa">
+        <div class="kpi-label">Roles</div>
+        <div class="kpi-val" style="color:#a78bfa">${plan.roles.length}</div>
+        <div class="kpi-sub">${plan.roles.slice(0,2).join(', ')}…</div>
+      </div>
+      <div class="kpi" style="border-color:#4f7cff">
+        <div class="kpi-label">Transactions</div>
+        <div class="kpi-val" style="font-size:13px;color:#4f7cff">${plan.limits.transactions}</div>
+        <div class="kpi-sub">per month</div>
+      </div>
+      <div class="kpi" style="border-color:#ffb547">
+        <div class="kpi-label">Support</div>
+        <div class="kpi-val" style="font-size:11px;line-height:1.3;color:#ffb547;margin-top:2px">${plan.limits.support}</div>
+        <div class="kpi-sub">response tier</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 12px;display:flex;align-items:center;gap:8px">
+        <span style="font-size:14px">💾</span>
+        <div><div style="font-size:10px;color:var(--muted2)">Storage</div><div style="font-size:12px;font-weight:700">${plan.limits.storage}</div></div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 12px;display:flex;align-items:center;gap:8px">
+        <span style="font-size:14px">📤</span>
+        <div><div style="font-size:10px;color:var(--muted2)">Export</div><div style="font-size:12px;font-weight:700">${plan.limits.export}</div></div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 12px;display:flex;align-items:center;gap:8px">
+        <span style="font-size:14px">📋</span>
+        <div><div style="font-size:10px;color:var(--muted2)">Audit Logs</div><div style="font-size:12px;font-weight:700">${plan.limits.audit}</div></div>
+      </div>
+    </div>`;
+
+  // Limit bar
+  const limitBar = `
+    <div class="user-limit-bar" style="margin-bottom:16px">
+      <span style="font-size:11px;color:var(--muted2);white-space:nowrap">User Seats</span>
+      <div class="user-limit-track">
+        <div class="user-limit-fill" style="width:${fillPct}%;background:${fillPct>90?'#ff4d6a':plan.fillColor}"></div>
+      </div>
+      <span class="user-limit-text" style="color:${plan.fillColor}">${isUnlim?'∞ Unlimited':used+' / '+capacity+' seats'}</span>
+    </div>`;
+
+  // Add button
+  const addBtn = `<button class="add-user-btn" ${!canAdd?'disabled':''} onclick="alert('New user invite form khuleyga — Professional/Enterprise plan mein.')">
+    <span style="font-size:16px">＋</span>
+    ${canAdd ? 'Naya User Invite Karo' : '🔒 User limit reach ho gayi — Plan upgrade karo'}
+  </button>`;
+
+  // User cards
+  let cards = '';
+  // Locked slots for starter
+  const locked = (currentUserPlan === 'starter') ? 0 : 0;
+  users.forEach((u, idx) => {
+    const rc = ROLE_COLORS[u.role] || ROLE_COLORS['Viewer'];
+    const sel = selectedUserId === u.id;
+    const perms = MODULE_PERMS[u.role] || MODULE_PERMS['Viewer'];
+    const permPanel = sel ? `
+      <div class="permissions-panel" style="margin-top:10px">
+        <div class="permissions-title">Module Permissions — ${u.role}</div>
+        <div class="perm-grid">
+          ${Object.entries(perms).map(([mod, on]) => `
+            <div class="perm-item">
+              <span class="perm-name">${mod}</span>
+              <div class="perm-toggle ${on?'on':'off'}" title="${on?'Allowed':'Restricted'}"></div>
+            </div>`).join('')}
+        </div>
+      </div>` : '';
+
+    cards += `
+      <div style="cursor:pointer" onclick="toggleUser(${u.id})">
+        <div class="user-card ${sel?'':''}">
+          <div class="user-avatar" style="background:${u.bg};color:${u.ac}">${u.avatar}</div>
+          <div style="position:relative">
+            <div style="width:8px;height:8px;border-radius:50%;background:${STATUS_DOT[u.status]};
+              position:absolute;bottom:-2px;right:-2px;border:2px solid var(--card)"></div>
+          </div>
+          <div class="user-info">
+            <div class="user-name">${u.name} ${u.role==='Admin'?'<span style="font-size:10px">👑</span>':''}</div>
+            <div class="user-email">${u.email}</div>
+          </div>
+          <div class="user-meta" style="justify-content:flex-end;gap:8px">
+            <span class="role-badge" style="background:${rc.bg};color:${rc.color}">${u.role}</span>
+            <span class="last-active">${u.lastActive}</span>
+            <button class="icon-btn" onclick="event.stopPropagation();alert('Permissions edit form khuleyga')">✏️</button>
+            ${u.role!=='Admin'?`<button class="icon-btn danger" onclick="event.stopPropagation();alert('User remove confirm dialog')">🗑</button>`:''}
+          </div>
+        </div>
+        ${permPanel}
+      </div>`;
+  });
+
+  // Show locked placeholders for starter + pro
+  const extraLocked = (currentUserPlan !== 'enterprise')
+    ? [...Array(Math.max(0, (plan.maxUsers === 999 ? 0 : plan.maxUsers) - used))].map((_,i) => `
+      <div class="user-card" style="opacity:0.25;border-style:dashed">
+        <div class="user-avatar" style="background:var(--border);color:var(--muted)">—</div>
+        <div class="user-info">
+          <div class="user-name" style="color:var(--muted2)">Open Slot ${used+i+1}</div>
+          <div class="user-email">Invite a team member</div>
+        </div>
+        <span style="font-size:11px;color:var(--muted2)">Empty seat</span>
+      </div>`).join('') : '';
+
+  const upgradeCta = (currentUserPlan !== 'enterprise') ? `
+    <div class="upgrade-cta">
+      <div>
+        <p><strong>Zyada users chahiye?</strong> ${currentUserPlan==='starter'?'Professional plan mein 5 users milte hain, Enterprise mein unlimited.':'Enterprise plan mein unlimited users aur roles milte hain.'}</p>
+      </div>
+      <button class="btn btn-primary" style="font-size:11px;padding:7px 16px;white-space:nowrap" onclick="selectPlan('${currentUserPlan==='starter'?'Professional':'Enterprise'}','${currentUserPlan==='starter'?'9,999':'19,999'}')">Plan Upgrade Karo</button>
+    </div>` : '';
+
+  document.getElementById('demoContent').innerHTML =
+    switcher + stats + limitBar + addBtn + cards + extraLocked + upgradeCta;
+}
+
+function switchUserPlan(plan) {
+  currentUserPlan = plan;
+  selectedUserId  = null;
+  renderUsersDemo();
+}
+
+function toggleUser(id) {
+  selectedUserId = (selectedUserId === id) ? null : id;
+  renderUsersDemo();
+}
+
+// ── Demo content ────────────────────────────────────────────
+const DEMO = {
+  dashboard: `
+    <div class="kpi-row">
+      <div class="kpi" style="border-color:#1fd97a"><div class="kpi-label">MTD Revenue</div><div class="kpi-val" style="color:#1fd97a">PKR 9,45,000</div><div class="kpi-sub">↑ 7.4% vs last month</div></div>
+      <div class="kpi" style="border-color:#ff4d6a"><div class="kpi-label">MTD Expenses</div><div class="kpi-val" style="color:#ff4d6a">PKR 6,12,000</div><div class="kpi-sub">Under budget ✓</div></div>
+      <div class="kpi" style="border-color:#4f7cff"><div class="kpi-label">Net Profit</div><div class="kpi-val" style="color:#4f7cff">PKR 3,33,000</div><div class="kpi-sub">Margin 35.2%</div></div>
+      <div class="kpi" style="border-color:#ffb547"><div class="kpi-label">AR Outstanding</div><div class="kpi-val" style="color:#ffb547">PKR 6,12,800</div><div class="kpi-sub">PKR 89,400 overdue</div></div>
+      <div class="kpi" style="border-color:#a78bfa"><div class="kpi-label">AP Pending</div><div class="kpi-val" style="color:#a78bfa">PKR 2,84,500</div><div class="kpi-sub">PKR 47,200 overdue</div></div>
+    </div>
+    <table class="mini-table">
+      <thead><tr><th>Invoice #</th><th>Customer</th><th>Amount</th><th>Due Date</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td style="color:#4f7cff;font-family:var(--mono)">INV-000042</td><td>Nexus Corp</td><td style="font-family:var(--mono)">PKR 1,28,000</td><td>2026-04-10</td><td><span class="badge" style="background:#4f7cff22;color:#4f7cff">SENT</span></td></tr>
+        <tr><td style="color:#4f7cff;font-family:var(--mono)">INV-000041</td><td>Zara Textiles</td><td style="font-family:var(--mono)">PKR 54,500</td><td>2026-03-25</td><td><span class="badge" style="background:#1fd97a22;color:#1fd97a">PAID</span></td></tr>
+        <tr><td style="color:#4f7cff;font-family:var(--mono)">INV-000040</td><td>Pacific Trading</td><td style="font-family:var(--mono)">PKR 77,000</td><td>2026-03-01</td><td><span class="badge" style="background:#ff4d6a22;color:#ff4d6a">OVERDUE</span></td></tr>
+        <tr><td style="color:#4f7cff;font-family:var(--mono)">INV-000039</td><td>Amber Holdings</td><td style="font-family:var(--mono)">PKR 33,200</td><td>2026-04-05</td><td><span class="badge" style="background:#ffb54722;color:#ffb547">PARTIAL</span></td></tr>
+      </tbody>
+    </table>`,
+
+  gl: `
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px">
+      <div class="kpi" style="border-color:#4f7cff"><div class="kpi-label">Journal Entries</div><div class="kpi-val">24</div></div>
+      <div class="kpi" style="border-color:#1fd97a"><div class="kpi-label">Posted</div><div class="kpi-val" style="color:#1fd97a">21</div></div>
+      <div class="kpi" style="border-color:#ffb547"><div class="kpi-label">Drafts</div><div class="kpi-val" style="color:#ffb547">3</div></div>
+    </div>
+    <table class="mini-table">
+      <thead><tr><th>Entry #</th><th>Date</th><th>Description</th><th>Module</th><th>Debit</th><th>Credit</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td style="color:#4f7cff;font-family:var(--mono)">JE-000001</td><td>2026-03-15</td><td>Sales — Nexus Corp</td><td><span class="badge" style="background:#1fd97a22;color:#1fd97a">AR</span></td><td style="font-family:var(--mono)">1,28,000</td><td style="font-family:var(--mono)">1,28,000</td><td><span class="badge" style="background:#1fd97a22;color:#1fd97a">POSTED</span></td></tr>
+        <tr><td style="color:#4f7cff;font-family:var(--mono)">JE-000002</td><td>2026-03-18</td><td>Payment — Steel Masters</td><td><span class="badge" style="background:#a78bfa22;color:#a78bfa">AP</span></td><td style="font-family:var(--mono)">62,000</td><td style="font-family:var(--mono)">62,000</td><td><span class="badge" style="background:#1fd97a22;color:#1fd97a">POSTED</span></td></tr>
+        <tr><td style="color:#4f7cff;font-family:var(--mono)">JE-000003</td><td>2026-03-22</td><td>Monthly payroll accrual</td><td><span class="badge" style="background:#4f7cff22;color:#4f7cff">GL</span></td><td style="font-family:var(--mono)">44,000</td><td style="font-family:var(--mono)">44,000</td><td><span class="badge" style="background:#ffb54722;color:#ffb547">DRAFT</span></td></tr>
+      </tbody>
+    </table>`,
+
+  ap: `
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px">
+      <div class="kpi" style="border-color:#a78bfa"><div class="kpi-label">Vendors</div><div class="kpi-val">4</div></div>
+      <div class="kpi" style="border-color:#ffb547"><div class="kpi-label">Pending Invoices</div><div class="kpi-val" style="color:#ffb547">2</div></div>
+      <div class="kpi" style="border-color:#1fd97a"><div class="kpi-label">Approved</div><div class="kpi-val" style="color:#1fd97a">1</div></div>
+      <div class="kpi" style="border-color:#ff4d6a"><div class="kpi-label">Total Due</div><div class="kpi-val" style="color:#ff4d6a">PKR 85,600</div></div>
+    </div>
+    <table class="mini-table">
+      <thead><tr><th>Invoice #</th><th>Vendor</th><th>Invoice Date</th><th>Due Date</th><th>Amount</th><th>Balance Due</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td style="color:#4f7cff;font-family:var(--mono)">VINV-00021</td><td>Steel Masters Ltd</td><td>2026-03-01</td><td>2026-03-31</td><td style="font-family:var(--mono)">62,000</td><td style="font-family:var(--mono);color:#ffb547">62,000</td><td><span class="badge" style="background:#1fd97a22;color:#1fd97a">APPROVED</span></td></tr>
+        <tr><td style="color:#4f7cff;font-family:var(--mono)">VINV-00020</td><td>TechSupply Inc</td><td>2026-02-20</td><td>2026-03-28</td><td style="font-family:var(--mono)">38,500</td><td style="font-family:var(--mono);color:#1fd97a">0</td><td><span class="badge" style="background:#1fd97a22;color:#1fd97a">PAID</span></td></tr>
+        <tr><td style="color:#4f7cff;font-family:var(--mono)">VINV-00019</td><td>Global Freight</td><td>2026-03-10</td><td>2026-03-25</td><td style="font-family:var(--mono)">15,200</td><td style="font-family:var(--mono);color:#ffb547">15,200</td><td><span class="badge" style="background:#ffb54722;color:#ffb547">PENDING</span></td></tr>
+      </tbody>
+    </table>`,
+
+  ar: `
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px">
+      <div class="kpi" style="border-color:#1fd97a"><div class="kpi-label">Customers</div><div class="kpi-val">4</div></div>
+      <div class="kpi" style="border-color:#4f7cff"><div class="kpi-label">Sent</div><div class="kpi-val" style="color:#4f7cff">1</div></div>
+      <div class="kpi" style="border-color:#ff4d6a"><div class="kpi-label">Overdue</div><div class="kpi-val" style="color:#ff4d6a">1</div></div>
+      <div class="kpi" style="border-color:#ffb547"><div class="kpi-label">Total Due</div><div class="kpi-val" style="color:#ffb547">PKR 2,38,200</div></div>
+    </div>
+    <table class="mini-table">
+      <thead><tr><th>Invoice #</th><th>Customer</th><th>Invoice Date</th><th>Due Date</th><th>Total</th><th>Balance Due</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td style="color:#4f7cff;font-family:var(--mono)">INV-000042</td><td>Nexus Corp</td><td>2026-03-10</td><td>2026-04-10</td><td style="font-family:var(--mono)">1,28,000</td><td style="font-family:var(--mono);color:#ffb547">1,28,000</td><td><span class="badge" style="background:#4f7cff22;color:#4f7cff">SENT</span></td></tr>
+        <tr><td style="color:#4f7cff;font-family:var(--mono)">INV-000041</td><td>Zara Textiles</td><td>2026-02-25</td><td>2026-03-25</td><td style="font-family:var(--mono)">54,500</td><td style="font-family:var(--mono);color:#1fd97a">Paid ✓</td><td><span class="badge" style="background:#1fd97a22;color:#1fd97a">PAID</span></td></tr>
+        <tr><td style="color:#4f7cff;font-family:var(--mono)">INV-000040</td><td>Pacific Trading</td><td>2026-02-01</td><td>2026-03-01</td><td style="font-family:var(--mono)">77,000</td><td style="font-family:var(--mono);color:#ff4d6a">77,000</td><td><span class="badge" style="background:#ff4d6a22;color:#ff4d6a">OVERDUE</span></td></tr>
+        <tr><td style="color:#4f7cff;font-family:var(--mono)">INV-000039</td><td>Amber Holdings</td><td>2026-03-05</td><td>2026-04-05</td><td style="font-family:var(--mono)">44,000</td><td style="font-family:var(--mono);color:#ffb547">33,200</td><td><span class="badge" style="background:#ffb54722;color:#ffb547">PARTIAL</span></td></tr>
+      </tbody>
+    </table>`,
+
+  aging: `
+    <div style="margin-bottom:16px">
+      <div style="display:flex;height:14px;border-radius:8px;overflow:hidden;gap:2px;margin-bottom:16px">
+        <div style="width:51%;background:#1fd97a"></div>
+        <div style="width:31%;background:#4f7cff"></div>
+        <div style="width:13%;background:#ffb547"></div>
+        <div style="width:4%;background:#f97316"></div>
+        <div style="width:1%;background:#ff4d6a"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px">
+        <div style="background:#1fd97a12;border:1px solid #1fd97a33;border-radius:10px;padding:14px;border-left:4px solid #1fd97a">
+          <div style="font-size:10px;color:#1fd97a;font-weight:700;text-transform:uppercase;margin-bottom:6px">Current</div>
+          <div style="font-family:var(--mono);font-weight:700;font-size:15px">PKR 3,12,400</div>
+          <div style="font-size:10px;color:var(--muted2);margin-top:3px">51.3%</div>
+        </div>
+        <div style="background:#4f7cff12;border:1px solid #4f7cff33;border-radius:10px;padding:14px;border-left:4px solid #4f7cff">
+          <div style="font-size:10px;color:#4f7cff;font-weight:700;text-transform:uppercase;margin-bottom:6px">1-30 Days</div>
+          <div style="font-family:var(--mono);font-weight:700;font-size:15px">PKR 1,89,000</div>
+          <div style="font-size:10px;color:var(--muted2);margin-top:3px">31.0%</div>
+        </div>
+        <div style="background:#ffb54712;border:1px solid #ffb54733;border-radius:10px;padding:14px;border-left:4px solid #ffb547">
+          <div style="font-size:10px;color:#ffb547;font-weight:700;text-transform:uppercase;margin-bottom:6px">31-60 Days</div>
+          <div style="font-family:var(--mono);font-weight:700;font-size:15px">PKR 77,000</div>
+          <div style="font-size:10px;color:var(--muted2);margin-top:3px">12.6%</div>
+        </div>
+        <div style="background:#f9731612;border:1px solid #f9731633;border-radius:10px;padding:14px;border-left:4px solid #f97316">
+          <div style="font-size:10px;color:#f97316;font-weight:700;text-transform:uppercase;margin-bottom:6px">61-90 Days</div>
+          <div style="font-family:var(--mono);font-weight:700;font-size:15px">PKR 24,400</div>
+          <div style="font-size:10px;color:var(--muted2);margin-top:3px">4.0%</div>
+        </div>
+        <div style="background:#ff4d6a12;border:1px solid #ff4d6a33;border-radius:10px;padding:14px;border-left:4px solid #ff4d6a">
+          <div style="font-size:10px;color:#ff4d6a;font-weight:700;text-transform:uppercase;margin-bottom:6px">90+ Days</div>
+          <div style="font-family:var(--mono);font-weight:700;font-size:15px">PKR 10,000</div>
+          <div style="font-size:10px;color:var(--muted2);margin-top:3px">1.6%</div>
+        </div>
+      </div>
+    </div>`,
+
+  pdf: `
+    <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:28px;max-width:520px;margin:0 auto">
+      <div style="background:#0d1f17;border-radius:10px;padding:20px;margin-bottom:20px;position:relative">
+        <div style="position:absolute;left:0;top:0;bottom:0;width:4px;background:#1a6b3c;border-radius:10px 0 0 10px"></div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div>
+            <div style="font-family:var(--display);font-size:20px;font-weight:800;color:#fff">HYDRI <span style="color:#2d9e5f">PACKAGES</span></div>
+            <div style="font-size:10px;color:#86efac;margin-top:2px">Quality Packaging Solutions</div>
+            <div style="font-size:11px;color:#9ca3af;margin-top:6px">Tel: 0334-0786078</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:22px;font-weight:800;color:#2d9e5f">INVOICE</div>
+            <div style="font-size:12px;font-weight:700;color:#fff;margin-top:4px">INV-000042</div>
+            <div style="font-size:10px;color:#9ca3af">Date: 2026-03-10</div>
+            <div style="font-size:10px;color:#9ca3af">Due: 2026-04-10</div>
+            <div style="background:#4f7cff;color:#fff;font-size:9px;font-weight:700;padding:2px 10px;border-radius:20px;margin-top:6px;display:inline-block">SENT</div>
+          </div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+        <div style="background:#f0faf415;border:1px solid #d1fae520;border-radius:8px;padding:12px">
+          <div style="font-size:9px;color:#1fd97a;font-weight:700;text-transform:uppercase;margin-bottom:6px">Bill To</div>
+          <div style="font-weight:700;font-size:13px">Nexus Corporation</div>
+          <div style="font-size:11px;color:var(--muted2);margin-top:3px">finance@nexus.com</div>
+        </div>
+        <div style="background:#f0faf415;border:1px solid #d1fae520;border-radius:8px;padding:12px">
+          <div style="font-size:9px;color:#1fd97a;font-weight:700;text-transform:uppercase;margin-bottom:6px">Invoice Details</div>
+          <div style="font-size:11px;color:var(--muted2)">Invoice: <span style="color:var(--text)">INV-000042</span></div>
+          <div style="font-size:11px;color:var(--muted2)">Currency: <span style="color:var(--text)">PKR</span></div>
+        </div>
+      </div>
+      <table style="width:100%;border-collapse:collapse;font-size:11px;margin-bottom:12px">
+        <thead><tr style="background:#1a6b3c20"><th style="padding:7px 10px;text-align:left;color:#1fd97a;font-size:9px;font-weight:700">Description</th><th style="padding:7px 10px;text-align:right;color:#1fd97a;font-size:9px;font-weight:700">Qty</th><th style="padding:7px 10px;text-align:right;color:#1fd97a;font-size:9px;font-weight:700">Amount</th></tr></thead>
+        <tbody>
+          <tr style="border-bottom:1px solid #1e2235"><td style="padding:7px 10px">Corrugated Boxes (500 pcs)</td><td style="padding:7px 10px;text-align:right;color:var(--muted2)">500</td><td style="padding:7px 10px;text-align:right;font-family:var(--mono)">PKR 42,500</td></tr>
+          <tr style="border-bottom:1px solid #1e2235;background:#ffffff05"><td style="padding:7px 10px">Bubble Wrap Roll (10x)</td><td style="padding:7px 10px;text-align:right;color:var(--muted2)">10</td><td style="padding:7px 10px;text-align:right;font-family:var(--mono)">PKR 12,000</td></tr>
+          <tr><td style="padding:7px 10px">Packing Tape (50 rolls)</td><td style="padding:7px 10px;text-align:right;color:var(--muted2)">50</td><td style="padding:7px 10px;text-align:right;font-family:var(--mono)">PKR 9,000</td></tr>
+        </tbody>
+      </table>
+      <div style="text-align:right;border-top:2px solid #1a6b3c;padding-top:10px">
+        <div style="font-size:12px;color:var(--muted2);margin-bottom:4px">Total: <span style="font-family:var(--mono);color:var(--text);font-weight:700">PKR 63,500</span></div>
+        <div style="font-size:14px;font-weight:800;color:#ff4d6a">Amount Due: <span style="font-family:var(--mono)">PKR 63,500</span></div>
+      </div>
+      <div style="margin-top:14px;text-align:center">
+        <button class="btn btn-green" style="font-size:12px;padding:8px 20px" onclick="alert('PDF download ho raha hai!')">Download PDF Invoice</button>
+      </div>
+    </div>`
+};
+
+const DEMO_URLS = {
+  dashboard:'hydri-erp.app/dashboard',
+  gl:'hydri-erp.app/gl/journal-entries',
+  ap:'hydri-erp.app/ap/vendor-invoices',
+  ar:'hydri-erp.app/ar/invoices',
+  aging:'hydri-erp.app/ar/aging-report',
+  pdf:'hydri-erp.app/ar/invoices/INV-000042',
+  users:'hydri-erp.app/settings/users'
+};
+
+function showDemo(tab, el) {
+  document.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('active'));
+  if(el) el.classList.add('active');
+  const urlBar = document.getElementById('demoUrlBar');
+  if(urlBar) urlBar.textContent = DEMO_URLS[tab] || 'hydri-erp.app/dashboard';
+  if(tab === 'users') {
+    renderUsersDemo();
+  } else {
+    document.getElementById('demoContent').innerHTML = DEMO[tab] || DEMO.dashboard;
+  }
+}
+
+function showSection(id) {
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+function openModal(type) {
+  if(type === 'trial') document.getElementById('trialModal').classList.add('open');
+  else if(type === 'login') document.getElementById('loginModal').classList.add('open');
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if(e.target === m) m.classList.remove('open'); });
+});
+
+function selectPlan(name, price) {
+  document.getElementById('selectedPlanName').textContent = name;
+  document.getElementById('selectedPlanPrice').textContent = price;
+  openModal('trial');
+}
+
+function startTrial() {
+  document.getElementById('trialModal').classList.remove('open');
+  const expiry = new Date();
+  expiry.setDate(expiry.getDate() + 7);
+  document.getElementById('trialExpiry').textContent = expiry.toLocaleDateString('en-PK',{day:'2-digit',month:'long',year:'numeric'});
+  document.getElementById('successModal').classList.add('open');
+}
+
+function loginDemo() {
+  closeModal('loginModal');
+  alert('ERP Dashboard par redirect ho raha hai...\nDjango server: http://localhost:8000\nFrontend: http://localhost:3000');
+}
+
+function goToERP() {
+  closeModal('successModal');
+  alert('Aapka ERP dashboard open ho raha hai!\nURL: http://localhost:3000\nLogin: admin / admin123');
+}
+
+function updateCountdown() {
+  const stored = localStorage.getItem('trialStart');
+  let start = stored ? new Date(stored) : new Date();
+  if(!stored) localStorage.setItem('trialStart', start.toISOString());
+  const end  = new Date(start.getTime() + 7 * 24 * 60 * 60 * 1000);
+  const diff = Math.max(0, end - new Date());
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cd-days').textContent  = d;
+  document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-mins').textContent  = String(m).padStart(2,'0');
+  document.getElementById('cd-secs').textContent  = String(s).padStart(2,'0');
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+showDemo('dashboard');
+</script>
+</body>
+</html>
